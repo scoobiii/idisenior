@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STEAM Academy - Plataforma de Aprendizado Gamificada</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .user-stats {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+            margin: 10px;
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .course-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+        }
+
+        .course-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .course-icon {
+            font-size: 2.5em;
+            margin-right: 15px;
+        }
+
+        .course-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .course-progress {
+            background: #f0f0f0;
+            border-radius: 10px;
+            height: 10px;
+            margin: 15px 0;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: width 0.3s ease;
+        }
+
+        .levels-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .level-badge {
+            padding: 8px 12px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 0.9em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .level-idiota {
+            background: #ffebee;
+            color: #c62828;
+            border: 2px solid #ffcdd2;
+        }
+
+        .level-basico {
+            background: #fff3e0;
+            color: #ef6c00;
+            border: 2px solid #ffcc02;
+        }
+
+        .level-intermediario {
+            background: #e8f5e8;
+            color: #2e7d32;
+            border: 2px solid #66bb6a;
+        }
+
+        .level-avancado {
+            background: #e3f2fd;
+            color: #1565c0;
+            border: 2px solid #42a5f5;
+        }
+
+        .level-badge:hover {
+            transform: scale(1.05);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+        }
+
+        .modal-content {
+            background: white;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+            top: 15px;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .quiz-container {
+            margin-top: 20px;
+        }
+
+        .question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .question h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option {
+            padding: 12px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+
+        .option.correct {
+            border-color: #4caf50;
+            background: #4caf50;
+            color: white;
+        }
+
+        .option.incorrect {
+            border-color: #f44336;
+            background: #f44336;
+            color: white;
+        }
+
+        .quiz-controls {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 10px;
+        }
+
+        .certificate {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+
+        .certificate h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 2em;
+        }
+
+        .badge-earned {
+            font-size: 3em;
+            margin: 20px 0;
+        }
+
+        .methodology-info {
+            background: rgba(255,255,255,0.95);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .methodology-info h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .animated-icon {
+            animation: bounce 2s infinite;
+            display: inline-block;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .module-list {
+            margin-top: 20px;
+        }
+
+        .module-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .module-item h4 {
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .module-item p {
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><span class="animated-icon">🚀</span> STEAM Academy</h1>
+            <p>Metodologia MIT + Gamificação = Aprendizado Exponencial</p>
+        </div>
+
+        <div class="user-stats">
+            <div class="stat-item">
+                <div class="stat-value" id="totalXP">0</div>
+                <div class="stat-label">XP Total</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="completedModules">0</div>
+                <div class="stat-label">Módulos Concluídos</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="certificates">0</div>
+                <div class="stat-label">Certificados</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="streak">0</div>
+                <div class="stat-label">Sequência de Dias</div>
+            </div>
+        </div>
+
+        <div class="courses-grid">
+            <div class="course-card" onclick="openCourse('estatistica')">
+                <div class="course-header">
+                    <span class="course-icon">📊</span>
+                    <span class="course-title">Estatística</span>
+                </div>
+                <div class="course-progress">
+                    <div class="progress-bar" style="width: 0%" id="progress-estatistica"></div>
+                </div>
+                <div class="levels-container">
+                    <div class="level-badge level-idiota" onclick="event.stopPropagation(); startQuiz('estatistica', 'idiota')">
+                        🤔 Idiota
+                    </div>
+                    <div class="level-badge level-basico" onclick="event.stopPropagation(); startQuiz('estatistica', 'basico')">
+                        📚 Básico
+                    </div>
+                    <div class="level-badge level-intermediario" onclick="event.stopPropagation(); startQuiz('estatistica', 'intermediario')">
+                        🎯 Intermediário
+                    </div>
+                    <div class="level-badge level-avancado" onclick="event.stopPropagation(); startQuiz('estatistica', 'avancado')">
+                        🚀 Avançado
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-card" onclick="openCourse('matematica')">
+                <div class="course-header">
+                    <span class="course-icon">🔢</span>
+                    <span class="course-title">Matemática</span>
+                </div>
+                <div class="course-progress">
+                    <div class="progress-bar" style="width: 0%" id="progress-matematica"></div>
+                </div>
+                <div class="levels-container">
+                    <div class="level-badge level-idiota" onclick="event.stopPropagation(); startQuiz('matematica', 'idiota')">
+                        🤔 Idiota
+                    </div>
+                    <div class="level-badge level-basico" onclick="event.stopPropagation(); startQuiz('matematica', 'basico')">
+                        📚 Básico
+                    </div>
+                    <div class="level-badge level-intermediario" onclick="event.stopPropagation(); startQuiz('matematica', 'intermediario')">
+                        🎯 Intermediário
+                    </div>
+                    <div class="level-badge level-avancado" onclick="event.stopPropagation(); startQuiz('matematica', 'avancado')">
+                        🚀 Avançado
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-card" onclick="openCourse('devops')">
+                <div class="course-header">
+                    <span class="course-icon">⚙️</span>
+                    <span class="course-title">DevOps</span>
+                </div>
+                <div class="course-progress">
+                    <div class="progress-bar" style="width: 0%" id="progress-devops"></div>
+                </div>
+                <div class="levels-container">
+                    <div class="level-badge level-idiota" onclick="event.stopPropagation(); startQuiz('devops', 'idiota')">
+                        🤔 Idiota
+                    </div>
+                    <div class="level-badge level-basico" onclick="event.stopPropagation(); startQuiz('devops', 'basico')">
+                        📚 Básico
+                    </div>
+                    <div class="level-badge level-intermediario" onclick="event.stopPropagation(); startQuiz('devops', 'intermediario')">
+                        🎯 Intermediário
+                    </div>
+                    <div class="level-badge level-avancado" onclick="event.stopPropagation(); startQuiz('devops', 'avancado')">
+                        🚀 Avançado
+                    </div>
+                </div>
+            </div>
+
+            <div class="course-card" onclick="openCourse('prompt-engineering')">
+                <div class="course-header">
+                    <span class="course-icon">🤖</span>
+                    <span class="course-title">Prompt Engineering</span>
+                </div>
+                <div class="course-progress">
+                    <div class="progress-bar" style="width: 0%" id="progress-prompt-engineering"></div>
+                </div>
+                <div class="levels-container">
+                    <div class="level-badge level-idiota" onclick="event.stopPropagation(); startQuiz('prompt-engineering', 'idiota')">
+                        🤔 Idiota
+                    </div>
+                    <div class="level-badge level-basico" onclick="event.stopPropagation(); startQuiz('prompt-engineering', 'basico')">
+                        📚 Básico
+                    </div>
+                    <div class="level-badge level-intermediario" onclick="event.stopPropagation(); startQuiz('prompt-engineering', 'intermediario')">
+                        🎯 Intermediário
+                    </div>
+                    <div class="level-badge level-avancado" onclick="event.stopPropagation(); startQuiz('prompt-engineering', 'avancado')">
+                        🚀 Avançado
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="methodology-info">
+            <h3>🎓 Metodologia MIT Adaptada</h3>
+            <p><strong>Aprendizado Ativo:</strong> Baseado em problemas reais e casos práticos</p>
+            <p><strong>Microlearning:</strong> Conteúdo dividido em módulos digestíveis de 5-15 minutos</p>
+            <p><strong>Gamificação:</strong> Sistema de XP, badges e certificados para motivação contínua</p>
+            <p><strong>Feedback Imediato:</strong> Correções instantâneas e explicações detalhadas</p>
+            <p><strong>Prática Deliberada:</strong> Exercícios progressivos com aumento gradual de dificuldade</p>
+        </div>
+    </div>
+
+    <!-- Modal para Quiz -->
+    <div id="quizModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="quizContent">
+                <!-- Conteúdo do quiz será inserido aqui -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Curso -->
+    <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="courseContent">
+                <!-- Conteúdo do curso será inserido aqui -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados dos cursos
+        const courseData = {
+            estatistica: {
+                title: "📊 Estatística",
+                icon: "📊",
+                modules: {
+                    idiota: {
+                        title: "Nível Idiota - Conceitos Básicos",
+                        content: [
+                            { name: "O que é Estatística?", description: "Entenda para que serve e onde usar" },
+                            { name: "Tipos de Dados", description: "Qualitativos vs Quantitativos" },
+                            { name: "Gráficos Simples", description: "Pizza, barras e linha" },
+                            { name: "Média Simples", description: "Como calcular e quando usar" }
+                        ]
+                    },
+                    basico: {
+                        title: "Nível Básico - Medidas Descritivas",
+                        content: [
+                            { name: "Medidas de Tendência Central", description: "Média, Mediana, Moda" },
+                            { name: "Medidas de Dispersão", description: "Variância, Desvio Padrão" },
+                            { name: "Distribuição Normal", description: "Curva de sino e suas propriedades" },
+                            { name: "Amostragem", description: "Como coletar dados representativos" }
+                        ]
+                    },
+                    intermediario: {
+                        title: "Nível Intermediário - Inferência",
+                        content: [
+                            { name: "Intervalos de Confiança", description: "Estimação por intervalos" },
+                            { name: "Testes de Hipóteses", description: "p-valor e significância" },
+                            { name: "Correlação", description: "Relacionamento entre variáveis" },
+                            { name: "Regressão Linear", description: "Predição e modelagem" }
+                        ]
+                    },
+                    avancado: {
+                        title: "Nível Avançado - Modelagem Avançada",
+                        content: [
+                            { name: "Regressão Múltipla", description: "Múltiplas variáveis preditoras" },
+                            { name: "ANOVA", description: "Análise de variância" },
+                            { name: "Series Temporais", description: "Análise de dados temporais" },
+                            { name: "Machine Learning Estatístico", description: "Aplicações modernas" }
+                        ]
+                    }
+                }
+            },
+            matematica: {
+                title: "🔢 Matemática",
+                icon: "🔢",
+                modules: {
+                    idiota: {
+                        title: "Nível Idiota - Aritmética",
+                        content: [
+                            { name: "Operações Básicas", description: "Soma, subtração, multiplicação, divisão" },
+                            { name: "Frações e Decimais", description: "Conversões e operações" },
+                            { name: "Porcentagem", description: "Cálculos percentuais" },
+                            { name: "Regra de Três", description: "Proporções simples" }
+                        ]
+                    },
+                    basico: {
+                        title: "Nível Básico - Álgebra",
+                        content: [
+                            { name: "Equações do 1º Grau", description: "Resolução e aplicações" },
+                            { name: "Equações do 2º Grau", description: "Fórmula de Bhaskara" },
+                            { name: "Sistemas de Equações", description: "Métodos de resolução" },
+                            { name: "Funções Lineares", description: "Gráficos e interpretação" }
+                        ]
+                    },
+                    intermediario: {
+                        title: "Nível Intermediário - Cálculo",
+                        content: [
+                            { name: "Limites", description: "Conceitos fundamentais" },
+                            { name: "Derivadas", description: "Regras de derivação" },
+                            { name: "Integrais", description: "Cálculo de áreas" },
+                            { name: "Aplicações", description: "Otimização e problemas práticos" }
+                        ]
+                    },
+                    avancado: {
+                        title: "Nível Avançado - Matemática Superior",
+                        content: [
+                            { name: "Cálculo Multivariável", description: "Várias variáveis" },
+                            { name: "Equações Diferenciais", description: "Modelagem matemática" },
+                            { name: "Álgebra Linear", description: "Matrizes e vetores" },
+                            { name: "Análise Numérica", description: "Métodos computacionais" }
+                        ]
+                    }
+                }
+            },
+            devops: {
+                title: "⚙️ DevOps",
+                icon: "⚙️",
+                modules: {
+                    idiota: {
+                        title: "Nível Idiota - Conceitos Fundamentais",
+                        content: [
+                            { name: "O que é DevOps?", description: "Cultura e práticas" },
+                            { name: "Linha de Comando", description: "Terminal básico" },
+                            { name: "Controle de Versão", description: "Git essencial" },
+                            { name: "Ambientes", description: "Dev, Test, Prod" }
+                        ]
+                    },
+                    basico: {
+                        title: "Nível Básico - Automação",
+                        content: [
+                            { name: "CI/CD Básico", description: "Pipelines simples" },
+                            { name: "Docker", description: "Containerização" },
+                            { name: "Scripts de Deploy", description: "Automação básica" },
+                            { name: "Monitoramento", description: "Logs e métricas" }
+                        ]
+                    },
+                    intermediario: {
+                        title: "Nível Intermediário - Orquestração",
+                        content: [
+                            { name: "Kubernetes", description: "Orquestração de containers" },
+                            { name: "Infrastructure as Code", description: "Terraform, Ansible" },
+                            { name: "Cloud Providers", description: "AWS, Azure, GCP" },
+                            { name: "Segurança DevSecOps", description: "Integração de segurança" }
+                        ]
+                    },
+                    avancado: {
+                        title: "Nível Avançado - Arquitetura",
+                        content: [
+                            { name: "Microsserviços", description: "Arquitetura distribuída" },
+                            { name: "Service Mesh", description: "Istio, Linkerd" },
+                            { name: "Observabilidade", description: "Tracing, métricas avançadas" },
+                            { name: "Site Reliability Engineering", description: "SRE practices" }
+                        ]
+                    }
+                }
+            },
+            'prompt-engineering': {
+                title: "🤖 Prompt Engineering",
+                icon: "🤖",
+                modules: {
+                    idiota: {
+                        title: "Nível Idiota - Primeiros Passos",
+                        content: [
+                            { name: "O que são LLMs?", description: "Modelos de linguagem" },
+                            { name: "Prompt Básico", description: "Como fazer perguntas" },
+                            { name: "Contexto", description: "Fornecendo informações" },
+                            { name: "Exemplos Simples", description: "One-shot e few-shot" }
+                        ]
+                    },
+                    basico: {
+                        title: "Nível Básico - Técnicas Fundamentais",
+                        content: [
+                            { name: "Chain of Thought", description: "Raciocínio passo a passo" },
+                            { name: "Role Playing", description: "Assumindo papéis" },
+                            { name: "Formato de Saída", description: "Estruturando respostas" },
+                            { name: "Limitações", description: "O que evitar" }
+                        ]
+                    },
+                    intermediario: {
+                        title: "Nível Intermediário - Técnicas Avançadas",
+                        content: [
+                            { name: "Tree of Thoughts", description: "Exploração de múltiplas soluções" },
+                            { name: "Self-Consistency", description: "Validação de respostas" },
+                            { name: "Prompt Chaining", description: "Sequência de prompts" },
+                            { name: "Fine-tuning Concepts", description: "Personalização de modelos" }
+                        ]
+                    },
+                    avancado: {
+                        title: "Nível Avançado - Sistemas Complexos",
+                        content: [
+                            { name: "Retrieval Augmented Generation", description: "RAG systems" },
+                            { name: "Agent Systems", description: "Sistemas autônomos" },
+                            { name: "Multimodal Prompting", description: "Texto, imagem, áudio" },
+                            { name: "Evaluation & Optimization", description: "Métricas e melhorias" }
+                        ]
+                    }
+                }
+            }
+        };
+
+        // Dados das perguntas
+        const quizQuestions = {
+            estatistica: {
+                idiota: [
+                    {
+                        question: "O que é estatística?",
+                        options: [
+                            "Uma ciência que estuda dados e tira conclusões",
+                            "Uma matéria só de matemática",
+                            "Um tipo de gráfico",
+                            "Uma calculadora especial"
+                        ],
+                        correct: 0,
+                        explanation: "Estatística é a ciência que coleta, analisa e interpreta dados para tomar decisões informadas."
+                    },
+                    {
+                        question: "Qual é a diferença entre dados qualitativos e quantitativos?",
+                        options: [
+                            "Não há diferença",
+                            "Qualitativos são categorias, quantitativos são números",
+                            "Quantitativos são melhores",
+                            "Qualitativos são mais difíceis"
+                        ],
+                        correct: 1,
+                        explanation: "Dados qualitativos descrevem qualidades (cores, nomes), quantitativos são medidas numéricas (altura, peso)."
+                    }
+                ],
+                basico: [
+                    {
+                        question: "Se os dados são: 2, 4, 6, 8, 10. Qual é a média?",
+                        options: ["5", "6", "7", "8"],
+                        correct: 1,
+                        explanation: "Média = (2+4+6+8+10)/5 = 30/5 = 6"
+                    }
+                ],
+                intermediario: [
+                    {
+                        question: "O que significa um p-valor de 0.03 em um teste de hipótese?",
+                        options: [
+                            "3% de chance de erro",
+                            "97% de confiança",
+                            "Resultado significativo (α=0.05)",
+                            "Todas as anteriores"
+                        ],
+                        correct: 3,
+                        explanation: "P-valor de 0.03 indica 3% de chance de observar esse resultado se H0 for verdadeira, sendo significativo para α=0.05."
+                    }
+                ],
+                avancado: [
+                    {
+                        question: "Na regressão múltipla, o que indica um R² de 0.85?",
+                        options: [
+                            "85% dos dados são corretos",
+                            "85% da variação é explicada pelo modelo",
+                            "O modelo tem 85% de precisão",
+                            "85% das variáveis são importantes"
+                        ],
+                        correct: 1,
+                        explanation: "R² representa a proporção da variância da variável dependente que é explicada pelas variáveis independentes."
+                    }
+                ]
+            },
+            matematica: {
+                idiota: [
+                    {
+                        question: "Quanto é 25% de 80?",
+                        options: ["15", "20", "25", "30"],
+                        correct: 1,
+                        explanation: "25% de 80 = 0,25 × 80 = 20"
+                    },
+                    {
+                        question: "Como converter 3/4 para decimal?",
+                        options: ["0.25", "0.5", "0.75", "1.25"],
+                        correct: 2,
+                        explanation: "3 ÷ 4 = 0,75"
+                    }
+                ],
+                basico: [
+                    {
+                        question: "Qual é a raiz da equação 2x + 6 = 14?",
+                        options: ["2", "3", "4", "5"],
+                        correct: 2,
+                        explanation: "2x + 6 = 14 → 2x = 8 → x = 4"
+                    },
+                    {
+                        question: "Usando a fórmula de Bhaskara para x² - 5x + 6 = 0, quais são as raízes?",
+                        options: ["1 e 6", "2 e 3", "-2 e -3", "0 e 5"],
+                        correct: 1,
+                        explanation: "Δ = 25 - 24 = 1, então x = (5 ± 1)/2 → x = 3 ou x = 2"
+                    }
+                ],
+                intermediario: [
+                    {
+                        question: "Qual é a derivada de f(x) = x³ + 2x?",
+                        options: ["3x² + 2", "3x² + 2x", "x² + 2", "3x³ + 2x"],
+                        correct: 0,
+                        explanation: "Usando a regra da potência: d/dx(x³) = 3x² e d/dx(2x) = 2"
+                    }
+                ],
+                avancado: [
+                    {
+                        question: "Em álgebra linear, o que representa o determinante de uma matriz?",
+                        options: [
+                            "A soma dos elementos",
+                            "O fator de escala de transformação",
+                            "O número de linhas",
+                            "A diagonal principal"
+                        ],
+                        correct: 1,
+                        explanation: "O determinante representa o fator pelo qual a transformação linear altera áreas/volumes."
+                    }
+                ]
+            },
+            devops: {
+                idiota: [
+                    {
+                        question: "O que significa DevOps?",
+                        options: [
+                            "Development Operations",
+                            "Device Operations",
+                            "Deploy Operations",
+                            "Debug Operations"
+                        ],
+                        correct: 0,
+                        explanation: "DevOps combina Development (desenvolvimento) e Operations (operações) para melhorar a colaboração."
+                    },
+                    {
+                        question: "Para que serve o Git?",
+                        options: [
+                            "Fazer backups",
+                            "Controlar versões de código",
+                            "Executar programas",
+                            "Criar websites"
+                        ],
+                        correct: 1,
+                        explanation: "Git é um sistema de controle de versões para rastrear mudanças no código."
+                    }
+                ],
+                basico: [
+                    {
+                        question: "O que é um container Docker?",
+                        options: [
+                            "Um tipo de servidor",
+                            "Um ambiente isolado com aplicação e dependências",
+                            "Um banco de dados",
+                            "Um editor de código"
+                        ],
+                        correct: 1,
+                        explanation: "Containers encapsulam aplicações e suas dependências em um ambiente isolado e portátil."
+                    }
+                ],
+                intermediario: [
+                    {
+                        question: "Qual é o propósito principal do Kubernetes?",
+                        options: [
+                            "Criar containers",
+                            "Orquestrar e gerenciar containers",
+                            "Escrever código",
+                            "Fazer deploy manual"
+                        ],
+                        correct: 1,
+                        explanation: "Kubernetes orquestra containers, gerenciando sua execução, escala e disponibilidade."
+                    }
+                ],
+                avancado: [
+                    {
+                        question: "O que é Site Reliability Engineering (SRE)?",
+                        options: [
+                            "Apenas monitoramento",
+                            "Aplicação de práticas de engenharia para operações",
+                            "Desenvolvimento de sites",
+                            "Teste de software"
+                        ],
+                        correct: 1,
+                        explanation: "SRE aplica princípios de engenharia de software para criar sistemas confiáveis e escaláveis."
+                    }
+                ]
+            },
+            'prompt-engineering': {
+                idiota: [
+                    {
+                        question: "O que é um prompt?",
+                        options: [
+                            "Um programa de computador",
+                            "Uma instrução ou pergunta para IA",
+                            "Um tipo de arquivo",
+                            "Um erro do sistema"
+                        ],
+                        correct: 1,
+                        explanation: "Um prompt é uma instrução, pergunta ou comando dado a um modelo de IA para gerar uma resposta."
+                    },
+                    {
+                        question: "Por que o contexto é importante em um prompt?",
+                        options: [
+                            "Não é importante",
+                            "Ajuda a IA entender melhor o que você quer",
+                            "Torna o prompt mais longo",
+                            "É só decoração"
+                        ],
+                        correct: 1,
+                        explanation: "Contexto fornece informações relevantes que ajudam a IA a gerar respostas mais precisas e úteis."
+                    }
+                ],
+                basico: [
+                    {
+                        question: "O que é Chain of Thought prompting?",
+                        options: [
+                            "Fazer várias perguntas juntas",
+                            "Pedir para a IA explicar seu raciocínio passo a passo",
+                            "Usar prompts muito longos",
+                            "Repetir a mesma pergunta"
+                        ],
+                        correct: 1,
+                        explanation: "Chain of Thought pede para a IA mostrar seu processo de raciocínio, melhorando a qualidade das respostas."
+                    }
+                ],
+                intermediario: [
+                    {
+                        question: "O que é Self-Consistency em prompt engineering?",
+                        options: [
+                            "Usar sempre o mesmo prompt",
+                            "Gerar múltiplas respostas e escolher a mais consistente",
+                            "Verificar gramática",
+                            "Usar apenas uma palavra"
+                        ],
+                        correct: 1,
+                        explanation: "Self-Consistency gera várias respostas para a mesma pergunta e escolhe a resposta mais comum ou consistente."
+                    }
+                ],
+                avancado: [
+                    {
+                        question: "O que é RAG (Retrieval Augmented Generation)?",
+                        options: [
+                            "Um tipo de modelo de IA",
+                            "Combinar busca de informações com geração de texto",
+                            "Uma linguagem de programação",
+                            "Um método de treinamento"
+                        ],
+                        correct: 1,
+                        explanation: "RAG combina recuperação de informações relevantes com geração de texto para respostas mais precisas e atualizadas."
+                    }
+                ]
+            }
+        };
+
+        // Estado do usuário
+        let userStats = {
+            totalXP: 0,
+            completedModules: 0,
+            certificates: 0,
+            streak: 0,
+            courseProgress: {
+                estatistica: 0,
+                matematica: 0,
+                devops: 0,
+                'prompt-engineering': 0
+            },
+            completedQuizzes: {}
+        };
+
+        // Carregar dados salvos
+        function loadUserData() {
+            const saved = localStorage.getItem('steamAcademyData');
+            if (saved) {
+                userStats = JSON.parse(saved);
+                updateUI();
+            }
+        }
+
+        // Salvar dados
+        function saveUserData() {
+            localStorage.setItem('steamAcademyData', JSON.stringify(userStats));
+        }
+
+        // Atualizar interface
+        function updateUI() {
+            document.getElementById('totalXP').textContent = userStats.totalXP;
+            document.getElementById('completedModules').textContent = userStats.completedModules;
+            document.getElementById('certificates').textContent = userStats.certificates;
+            document.getElementById('streak').textContent = userStats.streak;
+
+            // Atualizar barras de progresso
+            Object.keys(userStats.courseProgress).forEach(course => {
+                const progressBar = document.getElementById(`progress-${course}`);
+                if (progressBar) {
+                    progressBar.style.width = userStats.courseProgress[course] + '%';
+                }
+            });
+        }
+
+        // Abrir modal do curso
+        function openCourse(courseId) {
+            const course = courseData[courseId];
+            const modal = document.getElementById('courseModal');
+            const content = document.getElementById('courseContent');
+            
+            let modulesList = '';
+            Object.keys(course.modules).forEach(level => {
+                const module = course.modules[level];
+                modulesList += `
+                    <div class="module-item">
+                        <h4>${module.title}</h4>
+                        <div class="module-list">
+                            ${module.content.map(item => `
+                                <div class="module-item">
+                                    <h4>${item.name}</h4>
+                                    <p>${item.description}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button class="btn" onclick="startQuiz('${courseId}', '${level}')">
+                            Fazer Quiz - ${level.charAt(0).toUpperCase() + level.slice(1)}
+                        </button>
+                    </div>
+                `;
+            });
+
+            content.innerHTML = `
+                <h2>${course.title}</h2>
+                <div class="module-list">
+                    ${modulesList}
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        // Iniciar quiz
+        function startQuiz(courseId, level) {
+            closeModal();
+            const questions = quizQuestions[courseId][level];
+            let currentQuestion = 0;
+            let score = 0;
+            let userAnswers = [];
+
+            function showQuestion() {
+                const modal = document.getElementById('quizModal');
+                const content = document.getElementById('quizContent');
+                const question = questions[currentQuestion];
+
+                content.innerHTML = `
+                    <h2>${courseData[courseId].title} - ${level.charAt(0).toUpperCase() + level.slice(1)}</h2>
+                    <div class="score-display">
+                        Questão ${currentQuestion + 1} de ${questions.length} | Pontuação: ${score}/${currentQuestion * 100}
+                    </div>
+                    <div class="quiz-container">
+                        <div class="question">
+                            <h3>${question.question}</h3>
+                            <div class="options">
+                                ${question.options.map((option, index) => `
+                                    <div class="option" onclick="selectOption(${index})" data-index="${index}">
+                                        ${option}
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="quiz-controls">
+                        <button class="btn" id="nextBtn" onclick="nextQuestion()" disabled>
+                            ${currentQuestion < questions.length - 1 ? 'Próxima' : 'Finalizar'}
+                        </button>
+                    </div>
+                `;
+                
+                modal.style.display = 'block';
+            }
+
+            function selectOption(selectedIndex) {
+                const options = document.querySelectorAll('.option');
+                const question = questions[currentQuestion];
+                
+                options.forEach((option, index) => {
+                    option.classList.remove('selected');
+                    if (index === selectedIndex) {
+                        option.classList.add('selected');
+                    }
+                });
+
+                userAnswers[currentQuestion] = selectedIndex;
+                document.getElementById('nextBtn').disabled = false;
+            }
+
+            function nextQuestion() {
+                const question = questions[currentQuestion];
+                const selectedAnswer = userAnswers[currentQuestion];
+                const options = document.querySelectorAll('.option');
+
+                // Mostrar resposta correta
+                options.forEach((option, index) => {
+                    if (index === question.correct) {
+                        option.classList.add('correct');
+                    } else if (index === selectedAnswer && index !== question.correct) {
+                        option.classList.add('incorrect');
+                    }
+                });
+
+                // Mostrar explicação
+                const quizContainer = document.querySelector('.quiz-container');
+                const explanation = document.createElement('div');
+                explanation.innerHTML = `
+                    <div style="background: #f0f8ff; padding: 15px; border-radius: 8px; margin-top: 15px;">
+                        <strong>💡 Explicação:</strong> ${question.explanation}
+                    </div>
+                `;
+                quizContainer.appendChild(explanation);
+
+                if (selectedAnswer === question.correct) {
+                    score += 100;
+                }
+
+                setTimeout(() => {
+                    currentQuestion++;
+                    if (currentQuestion < questions.length) {
+                        showQuestion();
+                    } else {
+                        showResults();
+                    }
+                }, 3000);
+            }
+
+            function showResults() {
+                const percentage = Math.round((score / (questions.length * 100)) * 100);
+                const passed = percentage >= 70;
+                
+                if (passed) {
+                    userStats.totalXP += score;
+                    userStats.completedModules++;
+                    
+                    const quizKey = `${courseId}-${level}`;
+                    if (!userStats.completedQuizzes[quizKey]) {
+                        userStats.completedQuizzes[quizKey] = true;
+                        userStats.certificates++;
+                    }
+
+                    // Atualizar progresso do curso
+                    const totalLevels = Object.keys(courseData[courseId].modules).length;
+                    const completedLevels = Object.keys(userStats.completedQuizzes)
+                        .filter(key => key.startsWith(courseId)).length;
+                    userStats.courseProgress[courseId] = (completedLevels / totalLevels) * 100;
+                }
+
+                const content = document.getElementById('quizContent');
+                content.innerHTML = `
+                    <h2>Resultado do Quiz</h2>
+                    <div class="score-display">
+                        Pontuação Final: ${score}/${questions.length * 100} (${percentage}%)
+                    </div>
+                    ${passed ? `
+                        <div class="certificate">
+                            <h2>🎉 Parabéns!</h2>
+                            <div class="badge-earned">🏆</div>
+                            <p>Você completou o módulo <strong>${level.charAt(0).toUpperCase() + level.slice(1)}</strong> de <strong>${courseData[courseId].title}</strong>!</p>
+                            <p><strong>+${score} XP</strong> ganhos!</p>
+                        </div>
+                    ` : `
+                        <div style="text-align: center; padding: 20px; background: #ffebee; border-radius: 10px;">
+                            <h3>📚 Continue Praticando</h3>
+                            <p>Você precisa de pelo menos 70% para passar. Tente novamente!</p>
+                        </div>
+                    `}
+                    <div class="quiz-controls">
+                        <button class="btn" onclick="closeModal()">Continuar</button>
+                        ${!passed ? `<button class="btn" onclick="startQuiz('${courseId}', '${level}')">Tentar Novamente</button>` : ''}
+                    </div>
+                `;
+
+                saveUserData();
+                updateUI();
+            }
+
+            // Expor funções para o escopo global
+            window.selectOption = selectOption;
+            window.nextQuestion = nextQuestion;
+
+            showQuestion();
+        }
+
+        // Fechar modal
+        function closeModal() {
+            document.getElementById('quizModal').style.display = 'none';
+            document.getElementById('courseModal').style.display = 'none';
+        }
+
+        // Event listeners
+        window.onclick = function(event) {
+            const quizModal = document.getElementById('quizModal');
+            const courseModal = document.getElementById('courseModal');
+            if (event.target == quizModal) {
+                closeModal();
+            }
+            if (event.target == courseModal) {
+                closeModal();
+            }
+        }
+
+        // Expor funções para o escopo global
+        window.openCourse = openCourse;
+        window.startQuiz = startQuiz;
+        window.closeModal = closeModal;
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+            
+            // Simular alguns dados iniciais se for primeira visita
+            if (userStats.totalXP === 0) {
+                userStats.streak = 1;
+                updateUI();
+            }
+        });
+
+        // Adicionar efeitos sonoros (opcional)
+        function playSound(type) {
+            // Implementar sons de feedback se necessário
+            // AudioContext pode ser usado aqui
+        }
+
+        // Sistema de conquistas
+        const achievements = {
+            'first_quiz': { name: 'Primeiro Quiz', description: 'Complete seu primeiro quiz', xp: 50 },
+            'perfect_score': { name: 'Pontuação Perfeita', description: 'Acerte todas as questões', xp: 200 },
+            'course_master': { name: 'Mestre do Curso', description: 'Complete todos os níveis de um curso', xp: 500 },
+            'xp_hunter': { name: 'Caçador de XP', description: 'Acumule 1000 XP', xp: 100 }
+        };
+
+        function checkAchievements() {
+            // Implementar sistema de conquistas
+            // Verificar condições e desbloquear badges
+        }
+    </script>
+</body>
+</html>
